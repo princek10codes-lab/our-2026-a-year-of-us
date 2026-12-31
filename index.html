@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our 2026 ♡</title>
+<style>
+:root{--pink:#f7dce8;--rose:#b85c7d;--deep:#713c54;--cream:#fff9fb;--line:#edc6d6}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(135deg,#fff7fa,#f8e2ec);color:var(--deep);font-family:Georgia,'Times New Roman',serif}
+button,input{font:inherit}.screen{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:22px}
+.lock-card{width:min(430px,100%);text-align:center;background:#fffafc;border:1px solid var(--line);border-radius:28px;padding:34px 25px;box-shadow:0 16px 50px #a95d7d20}
+.heart{font-size:35px;color:var(--rose)}.eyebrow{letter-spacing:3px;text-transform:uppercase;font:11px Arial,sans-serif;color:#b4778d}
+h1{font-size:clamp(32px,8vw,48px);font-weight:normal;margin:12px 0;color:var(--rose)}p{line-height:1.65}
+input{width:100%;padding:15px;border:1px solid var(--line);border-radius:14px;text-align:center;letter-spacing:8px;font-size:22px;background:white;color:var(--deep);outline:none;margin:12px 0}
+.btn{border:0;border-radius:999px;background:var(--rose);color:white;padding:13px 25px;cursor:pointer;box-shadow:0 6px 18px #b85c7d35}.error{color:#a33b58;min-height:22px;font:13px Arial}
+#site{display:none}.hero{min-height:65vh;display:flex;align-items:center;justify-content:center;text-align:center;padding:55px 22px;background:radial-gradient(ellipse at top,#fff 0,#f8e1eb 65%,#f5d5e2 100%);position:relative;overflow:hidden}
+.hero:before,.hero:after{content:"♡";position:absolute;color:#d98eaa55;font-size:110px}.hero:before{top:8%;left:8%}.hero:after{bottom:5%;right:8%}
+.hero-inner{position:relative;z-index:1;max-width:700px}.hero h1{font-size:clamp(42px,10vw,76px);margin:12px 0}.hero .sub{font-size:18px;max-width:520px;margin:0 auto 25px}
+nav{position:sticky;top:0;z-index:5;background:#fffaf0eF;backdrop-filter:blur(10px);display:flex;justify-content:center;gap:20px;flex-wrap:wrap;padding:14px;border-bottom:1px solid var(--line)}
+nav a{color:var(--deep);text-decoration:none;font:12px Arial;letter-spacing:1px;text-transform:uppercase}
+section{max-width:1000px;margin:auto;padding:60px 20px}h2{text-align:center;color:var(--rose);font-size:34px;font-weight:normal;margin:0 0 10px}.intro{text-align:center;margin:0 auto 30px;max-width:600px}
+.grid{display:grid;grid-template-columns:1fr;gap:24px;max-width:650px;margin:0 auto}
+.photo{width:100%;max-width:600px;margin:0 auto;background:white;padding:12px 12px 18px;box-shadow:0 8px 22px #713c5414;transform:rotate(var(--tilt,1deg));border:1px solid #f4e3ea}
+.photo img{width:100%;height:auto;max-height:520px;object-fit:contain;background:#f7e5ed;display:block}.photo strong{display:block;text-align:center;margin-top:12px;font-weight:normal}.photo small{display:block;text-align:center;color:#9d7182;margin-top:5px}
+.placeholder{height:190px;display:flex;align-items:center;justify-content:center;text-align:center;background:linear-gradient(145deg,#fcebf2,#f5d7e4);color:#ad7189;padding:20px;font-size:14px}
+.letters{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.letter{background:#fffafc;border:1px solid var(--line);border-radius:18px;padding:22px;text-align:center;cursor:pointer;box-shadow:0 8px 20px #713c5410}
+.letter .envelope{font-size:38px}.letter h3{font-weight:normal;color:var(--rose);margin:10px 0}.letter p{font-size:14px}
+.letter-content{display:none;text-align:left;border-top:1px dashed var(--line);margin-top:15px;padding-top:12px;white-space:pre-wrap}
+.timeline{max-width:650px;margin:auto;border-left:2px solid var(--line);padding-left:22px}.moment{position:relative;margin:0 0 23px;background:#fffafc;padding:16px 18px;border-radius:14px}.moment:before{content:"♡";position:absolute;left:-34px;top:12px;color:var(--rose)}
+.final{background:#fff8fb;border:1px solid var(--line);border-radius:24px;padding:30px;text-align:center;max-width:700px;margin:auto}
+footer{text-align:center;padding:35px 15px;color:#a47789;font-size:13px}
+@media(max-width:520px){nav{gap:12px}nav a{font-size:10px}.photo img{height:auto;max-height:420px}.placeholder{height:160px}}
+</style>
+</head>
+<body>
+<div class="screen" id="gate">
+  <div class="lock-card">
+    <div class="heart">♡</div><div class="eyebrow">a little surprise for you</div>
+    <h1>Our little world</h1>
+    <p>Some memories, some letters, and a whole lot of love.<br>Enter our secret code to come in.</p>
+    <input id="pass" type="password" inputmode="numeric" maxlength="4" placeholder="••••" aria-label="Password">
+    <button class="btn" onclick="unlock()">Open my surprise ♡</button>
+    <div class="error" id="error"></div>
+    <p style="font-size:12px;color:#ad8b9a">Made just for you · 2026</p>
+  </div>
+</div>
+<div id="site">
+  <div class="hero">
+    <div class="hero-inner">
+      <div class="eyebrow">a little time capsule of us · 2026</div>
+      <h1>Welcome my cutie menajaa ♡</h1>
+      <p class="sub">A whole year of little moments, big feelings, silly memories and a love that made ordinary days special.</p>
+      <a class="btn" href="#memories" style="display:inline-block;text-decoration:none">Come see our memories</a>
+    </div>
+  </div>
+  <nav><a href="#memories">Memories</a><a href="#letters">Letters</a><a href="#timeline">Our year</a><a href="#next">2027</a></nav>
+  <section id="memories">
+    <h2>Little pieces of 2026 ♡</h2>
+    <p class="intro">Every picture holds a moment. Replace these sample cards with your favourite photos and captions.</p>
+    <div class="grid">
+      <div class="photo" style="--tilt:-2deg">
+        <img src="photos/photo01.jpg" alt="Our memory 1" loading="lazy">
+        <strong>Our memory 01</strong>
+        <small>this is our first meet i was really nervous this day baby</small>
+      </div>
+      <div class="photo" style="--tilt:1.5deg">
+        <img src="photos/photo02.jpg" alt="Our memory 2" loading="lazy">
+        <strong>Our memory 02</strong>
+        <small>this day i 1st time saw u getting sad u were looking so cute but i was pissed off on ur friends too</small>
+      </div>
+      <div class="photo" style="--tilt:-1deg">
+        <img src="photos/photo03.jpg" alt="Our memory 3" loading="lazy">
+        <strong>Our memory 03</strong>
+        <small>this is our bengeluru best picture yayyyyy</small>
+      </div>
+      <div class="photo" style="--tilt:2deg">
+        <img src="photos/photo04.jpg" alt="Our memory 4" loading="lazy">
+        <strong>Our memory 04</strong>
+        <small>on this day we kissed for the first time yk i am so happy</small>
+      </div>
+      <div class="photo" style="--tilt:-1.5deg">
+        <img src="photos/photo05.jpg" alt="Our memory 5" loading="lazy">
+        <strong>Our memory 05</strong>
+        <small>on this day i was so excited for the second time kissings</small>
+      </div>
+      <div class="photo" style="--tilt:-2deg">
+        <img src="photos/photo06.jpg" alt="Our memory 6" loading="lazy">
+        <strong>Our memory 06</strong>
+        <small>you looks so cute baby everytime</small>
+      </div>
+      <div class="photo" style="--tilt:1.5deg">
+        <img src="photos/photo07.jpg" alt="Our memory 7" loading="lazy">
+        <strong>Our memory 07</strong>
+        <small>this was our last meeting of 1st semster you were looking so cuteee babyyy</small>
+      </div>
+      <div class="photo" style="--tilt:-1deg">
+        <img src="photos/photo08.jpg" alt="Our memory 8" loading="lazy">
+        <strong>Our memory 08</strong>
+        <small>ughhhh ur waist i still remember</small>
+      </div>
+      <div class="photo" style="--tilt:2deg">
+        <img src="photos/photo09.jpg" alt="Our memory 9" loading="lazy">
+        <strong>Our memory 09</strong>
+        <small>kissing uh on chick is the best thing ever yr</small>
+      </div>
+      <div class="photo" style="--tilt:-1.5deg">
+        <img src="photos/photo10.jpg" alt="Our memory 10" loading="lazy">
+        <strong>Our memory 10</strong>
+        <small>on video call ur cute baby bottle awwwwww</small>
+      </div>
+      <div class="photo" style="--tilt:-2deg">
+        <img src="photos/photo11.jpg" alt="Our memory 11" loading="lazy">
+        <strong>Our memory 11</strong>
+        <small>you looks so pretty baby on video calls too</small>
+      </div>
+      <div class="photo" style="--tilt:1.5deg">
+        <img src="photos/photo12.jpg" alt="Our memory 12" loading="lazy">
+        <strong>Our memory 12</strong>
+        <small>i 1st time hold you yayyyyy</small>
+      </div>
+      <div class="photo" style="--tilt:-1deg">
+        <img src="photos/photo13.jpg" alt="Our memory 13" loading="lazy">
+        <strong>Our memory 13</strong>
+        <small>just see yr this pretty girl is my gf bruhh, i can't believe it yrr</small>
+      </div>
+      <div class="photo" style="--tilt:2deg">
+        <img src="photos/photo14.jpg" alt="Our memory 14" loading="lazy">
+        <strong>Our memory 14</strong>
+        <small>just look at our eyes they're so pretty ofc urs is more</small>
+      </div>
+      <div class="photo" style="--tilt:-1.5deg">
+        <img src="photos/photo15.jpg" alt="Our memory 15" loading="lazy">
+        <strong>Our memory 15</strong>
+        <small>my little cutie rowdyy gf muahhh</small>
+      </div>
+      <div class="photo" style="--tilt:-2deg">
+        <img src="photos/photo16.jpg" alt="Our memory 16" loading="lazy">
+        <strong>Our memory 16</strong>
+        <small>our benguluru trip starting first time with u on train was the best feeling ever baby.</small>
+      </div>
+      <div class="photo" style="--tilt:1.5deg">
+        <img src="photos/photo17.jpg" alt="Our memory 17" loading="lazy">
+        <strong>Our memory 17</strong>
+        <small>us inside  room ;)</small>
+      </div>
+      <div class="photo" style="--tilt:-1deg">
+        <img src="photos/photo18.jpg" alt="Our memory 18" loading="lazy">
+        <strong>Our memory 18</strong>
+        <small>ur so pretty yr baby ur waist is my farvt thing to hold.</small>
+      </div>
+      <div class="photo" style="--tilt:2deg">
+        <img src="photos/photo19.jpg" alt="Our memory 19" loading="lazy">
+        <strong>Our memory 19</strong>
+        <small>just us on random days</small>
+      </div>
+      <div class="photo" style="--tilt:-1.5deg">
+        <img src="photos/photo20.jpg" alt="Our memory 20" loading="lazy">
+        <strong>Our memory 20</strong>
+        <small>aryehh yrr ur style is so gud ur proper my azhagiye</small>
+      </div>
+      <div class="photo" style="--tilt:-2deg">
+        <img src="photos/photo21.jpg" alt="Our memory 21" loading="lazy">
+        <strong>Our memory 21</strong>
+        <small>awwwmy chella kutty</small>
+      </div>
+      <div class="photo" style="--tilt:1.5deg">
+        <img src="photos/photo22.jpg" alt="Our memory 22" loading="lazy">
+        <strong>Our memory 22</strong>
+        <small>as i said earlier i jst like to kiss uh on chicks</small>
+      </div>
+      <div class="photo" style="--tilt:-1deg">
+        <img src="photos/photo23.jpg" alt="Our memory 23" loading="lazy">
+        <strong>Our memory 23</strong>
+        <small>us in poetry cafe:)</small>
+      </div>
+      <div class="photo" style="--tilt:2deg">
+        <img src="photos/photo24.jpg" alt="Our memory 24" loading="lazy">
+        <strong>Our memory 24</strong>
+        <small>i will just fell in ur eyes yr</small>
+      </div>
+      <div class="photo" style="--tilt:-1.5deg">
+        <img src="photos/photo25.jpg" alt="Our memory 25" loading="lazy">
+        <strong>Our memory 25</strong>
+        <small>ur hands are so pretty baby
+          just like this i want to hold ue hands for the lifetime</small>
+      </div>
+      <div class="photo" style="--tilt:-2deg">
+        <img src="photos/photo26.jpg" alt="Our memory 26" loading="lazy">
+        <strong>Our memory 26</strong>
+        <small>u on my shoulder is best feeling for me baby</small>
+      </div>
+      <div class="photo" style="--tilt:1.5deg">
+        <img src="photos/photo27.jpg" alt="Our memory 27" loading="lazy">
+        <strong>Our memory 27</strong>
+        <small>we are looking like angels yr</small>
+      </div>
+      <div class="photo" style="--tilt:-1deg">
+        <img src="photos/photo28.jpg" alt="Our memory 28" loading="lazy">
+        <strong>Our memory 28</strong>
+        <small>you BOA me luffy hahahahaha</small>
+      </div>
+      <div class="photo" style="--tilt:2deg">
+        <img src="photos/photo29.jpg" alt="Our memory 29" loading="lazy">
+        <strong>Our memory 29</strong>
+        <small>our little castle, our sweet home</small>
+      </div>
+      <div class="photo" style="--tilt:-1.5deg">
+        <img src="photos/photo30.jpg" alt="Our memory 30" loading="lazy">
+        <strong>Our memory 30</strong>
+        <small>with u on beach was so gud feeling baby, i just loves uh so much yarrr.</small>
+      </div>
+    </div>
+   
+  </section>
+  <section id="letters">
+    <h2>Letters for my chello 💌</h2>
+   
+    <div class="letters">
+      <div class="letter" onclick="toggleLetter(this)"><div class="envelope">💌</div><h3>For the days you miss me</h3><p>Tap to open</p><div class="letter-content">Even when we're far apart, I hope you remember that you're an important part of my days. I wish I could be there for every little moment, but until then, here's a reminder that I'm thinking of you. ♡</div></div>
+      <div class="letter" onclick="toggleLetter(this)"><div class="envelope">✉️</div><h3>My favourite things about you</h3><p>Tap to open</p><div class="letter-content">I love the little things that make you you: your laugh, your way of talking, the random things you tell me, and the way even an ordinary conversation can become my favourite part of the day.</div></div>
+      <div class="letter" onclick="toggleLetter(this)"><div class="envelope">💕</div><h3>One last note for 2026</h3><p>Tap to open</p><div class="letter-content">Thank you for being part of my 2026. It wasn't perfect, but it gave us memories that I'll keep close. Here's to more laughter, patience, adventures and little moments together in 2027. Happy New Year, cutie. ♡</div></div>
+    </div>
+  </section>
+  <section id="timeline">
+    <h2>Our year, one memory at a time</h2>
+    
+    <div class="timeline">
+      <div class="moment"><b>January – March</b><br>we went to benguluru in these months and we met ig one time with together alone too in these months, yk baby i was so happy i just enjoyed so much baby in benguluru with you this was my fr the best memory of the life baby..</div>
+      <div class="moment"><b>April – June</b><br>our 1st year aniversery came in these months , i was so happy to celebrate this also my everything went so gud with uh baby, i just want to say that ur the best gf.</div>
+      <div class="moment"><b>July – September</b><br>my birthday and we also met so many times in these months even we went to hotel, i still remember baby how u were hugging me and sleep peacefully i never saw uh that much happy,be happy like that baby i just want that from uh only..</div>
+      <div class="moment"><b>October – December</b><br>ig we fighted so many times in these months baby the worstmonth maybe but still every fyt was so beautiful too baby with u and also my cutie that is you birthday also came in these moths maybe in november 4 sorry baby joking but yeh it was best year with uh with lots of  experience with uh baby..</div>
+    </div>
+  </section>
+  <section id="next">
+    <div class="final">
+      <div class="heart">♡</div><div class="eyebrow">Things i'll do for in 2027.</div>
+      <h2>Hello, 2027</h2>
+      <p> this year i promise you baby that i'll make uh more and more happy with so many surprises and with my gentle behaviour with uh ofc not in bed but yeah , ik baby you love me so much i can't get a girl like you before but i'll try baby to not make uh sad and angry by my insecurities babe, i just love youh so much yrr, i am so happy that we are going to be in new year together but still no that much happy because we're not together to hold our hands and celebrate newyear, i'm sorry baby, yk what we don't need grapes and i don't want to wish anything because my biggest dream when i fell in love with u for the first time came true , i wished that pleasegod make our relastion true even thou i am atheist still i want you only. for u I can do anything BABY. muahhhhhhhhhhhh, i loveeeeeee youhhhhhhhhhh sooooooooooo muchhhhhhhhhhh babyyyyyyyyyyyyyyyy.New year, new memories, and so many little moments still waiting for us. No matter how many miles are between us, I hope this year brings us closer to all the things we're dreaming about.</p>
+      <h2 style="font-size:25px">Happy New Year, my cutie menajaa! ♡</h2>
+      <p style="font-size:13px;color:#a47789">Made with love, just for you my cutie baby.</p>
+    </div>
+  </section>
+  <footer>our little world · 2026 → 2027 ♡</footer>
+</div>
+<script>
+function unlock(){
+  const value=document.getElementById('pass').value;
+  if(value==='3725'){
+    document.getElementById('gate').style.display='none';
+    document.getElementById('site').style.display='block';
+    window.scrollTo(0,0);
+  }else{
+    document.getElementById('error').textContent='Not quite, cutie. Try again ♡';
+  }
+}
+document.getElementById('pass').addEventListener('keydown',e=>{if(e.key==='Enter')unlock()});
+function toggleLetter(card){
+  const content=card.querySelector('.letter-content');
+  content.style.display=content.style.display==='block'?'none':'block';
+}
+</script>
+</body>
+</html>
